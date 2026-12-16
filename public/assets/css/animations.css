@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Andersonic Technology - Animations & Motion Accessibility
+   ========================================================================== */
+
+@keyframes pulseLive {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.pulse-dot {
+  animation: pulseLive 2s ease-in-out infinite;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-tech-badge {
+  animation: subtleFloat 5.5s ease-in-out infinite;
+}
+
+.badge-code {
+  animation-delay: 0.8s;
+}
+
+.badge-wp {
+  animation-delay: 1.6s;
+}
+
+.badge-db {
+  animation-delay: 2.4s;
+}
+
+.badge-mobile {
+  animation: none; /* Positioned with translateY(-50%); animated via GSAP when motion allowed */
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
