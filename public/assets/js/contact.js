@@ -1,16 +1,14 @@
 /**
- * Andersonic Technology - Contact Form Validation & Submission
+ * Andersonic Technology - Contact Form Validation & Email Submission
  *
- * Configuration:
- * Set FORM_ENDPOINT to a valid form backend (e.g., a Firebase Cloud Function
- * URL or Formspree endpoint) to enable direct automated submissions.
- * Never store private API keys or secrets in this file.
+ * Uses FormSubmit's public AJAX endpoint to forward validated inquiries
+ * directly to andersonninga43@gmail.com without exposing any API secrets.
  */
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const FORM_ENDPOINT = ''; // Configure with your Firebase Function or Formspree URL
   const COMPANY_EMAIL = 'andersonninga43@gmail.com';
+  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${COMPANY_EMAIL}`;
   const WHATSAPP_NUMBER = '255625838226';
 
   const form = document.getElementById('inquiry-form');
@@ -42,40 +40,26 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const fullName = form.fullName.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const company = form.company.value.trim() || 'N/A';
+    const service = form.service.value;
+    const budget = form.budget.value || 'Prefer to discuss';
+    const projectDescription = form.projectDescription.value.trim();
+
     const payload = {
-      fullName: form.fullName.value.trim(),
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
-      company: form.company.value.trim() || 'N/A',
-      service: form.service.value,
-      budget: form.budget.value || 'Prefer to discuss',
-      projectDescription: form.projectDescription.value.trim()
+      name: fullName,
+      email: email,
+      phone: phone,
+      company: company,
+      service: service,
+      budget: budget,
+      message: projectDescription,
+      _subject: `New Project Inquiry (${service}) — ${fullName}`,
+      _replyto: email,
+      _template: 'table'
     };
-
-    // If no backend endpoint is configured yet, do NOT fake success.
-    // Provide direct email and WhatsApp options with pre-filled inquiry details.
-    if (!FORM_ENDPOINT) {
-      const summaryText =
-        `Hello Andersonic Technology,\n` +
-        `Name: ${payload.fullName}\n` +
-        `Email: ${payload.email}\n` +
-        `Phone: ${payload.phone}\n` +
-        `Organization: ${payload.company}\n` +
-        `Service: ${payload.service}\n` +
-        `Budget: ${payload.budget}\n` +
-        `Project: ${payload.projectDescription}`;
-
-      const mailtoHref = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(`Project Inquiry: ${payload.service}`)}&body=${encodeURIComponent(summaryText)}`;
-      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summaryText)}`;
-
-      showFeedback(
-        'warning',
-        `<strong>Direct submission service is not yet configured.</strong> Please send your validated inquiry directly via ` +
-        `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="alert-link">WhatsApp</a> or ` +
-        `<a href="${mailtoHref}" class="alert-link">your Email app</a>.`
-      );
-      return;
-    }
 
     setLoading(true);
     if (feedback) feedback.classList.add('d-none');
@@ -90,20 +74,33 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(payload)
       });
 
-      if (!response.ok) {
-        throw new Error(`Server responded with status ${response.status}`);
+      const result = await response.json().catch(() => ({}));
+      const accepted = response.ok && (result.success === true || result.success === 'true');
+
+      if (!accepted) {
+        throw new Error(result.message || `Server responded with status ${response.status}`);
       }
 
       form.reset();
       form.classList.remove('was-validated');
       showFeedback(
         'success',
-        '<strong>Thank you!</strong> Your project inquiry has been received. Our team in Arusha will contact you shortly.'
+        '<strong>Thank you!</strong> Your project inquiry has been sent to our team. We will get back to you shortly.'
       );
     } catch (error) {
+      const summaryText =
+        `Hello Andersonic Technology,\n` +
+        `Name: ${fullName}\nEmail: ${email}\nPhone: ${phone}\n` +
+        `Organization: ${company}\nService: ${service}\nBudget: ${budget}\n` +
+        `Project: ${projectDescription}`;
+      const mailtoHref = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(`Project Inquiry: ${service}`)}&body=${encodeURIComponent(summaryText)}`;
+      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summaryText)}`;
+
       showFeedback(
         'danger',
-        `<strong>Unable to send inquiry right now.</strong> Please reach us directly on <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener noreferrer" class="alert-link">WhatsApp</a> or email <a href="mailto:${COMPANY_EMAIL}" class="alert-link">${COMPANY_EMAIL}</a>.`
+        `<strong>Unable to send inquiry automatically right now.</strong> Please send it directly via ` +
+        `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="alert-link">WhatsApp</a> or ` +
+        `<a href="${mailtoHref}" class="alert-link">Email (${COMPANY_EMAIL})</a>.`
       );
     } finally {
       setLoading(false);
