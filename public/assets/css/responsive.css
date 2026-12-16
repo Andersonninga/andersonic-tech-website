@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Andersonic Technology - Responsive Breakpoints
+   Tested for: 320px, 375px, 390px, 768px, 1024px, 1440px, 1920px
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (<= 1199.98px) */
+@media (max-width: 1199.98px) {
+  .badge-mobile {
+    right: 6px;
+  }
+
+  .kmt-featured-card {
+    padding: 36px 28px;
+  }
+
+  .phone-mockup {
+    width: 175px;
+    height: 335px;
+  }
+}
+
+/* Tablets & Collapsed Navbar (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-collapse {
+    background: rgba(8, 22, 43, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 14px;
+    backdrop-filter: blur(14px);
+  }
+
+  .nav-center .nav-link::after {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+  }
+
+  .hero-section {
+    padding: 115px 0 70px;
+    min-height: auto;
+  }
+
+  .hero-visual-stage {
+    min-height: 390px;
+    margin-top: 12px;
+  }
+
+  .section-padding {
+    padding: 72px 0;
+  }
+
+  /* Vertical Process Timeline on Tablet/Mobile */
+  .process-timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-left: 14px;
+  }
+
+  .process-line {
+    top: 20px;
+    bottom: 20px;
+    left: 40px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .process-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    text-align: left;
+    padding: 0;
+  }
+
+  .step-marker {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .step-content {
+    flex-grow: 1;
+    height: auto;
+  }
+}
+
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .hero-visual-stage {
+    min-height: 320px;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .laptop-split-view {
+    grid-template-columns: 1fr;
+  }
+
+  .code-pane {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .laptop-base {
+    margin: 0 -6px;
+  }
+
+  .float-tech-badge {
+    position: static;
+    transform: none !important;
+    width: 100%;
+    max-width: 320px;
+    animation: none;
+  }
+
+  .badge-mobile {
+    display: none;
+  }
+
+  .kmt-featured-card {
+    padding: 28px 20px;
+  }
+
+  .kmt-phones-stage {
+    min-height: auto;
+    gap: 12px;
+    padding-top: 10px;
+  }
+
+  .phone-mockup {
+    width: 155px;
+    height: 300px;
+    border-radius: 24px;
+    padding: 7px;
+  }
+
+  .phone-left,
+  .phone-right {
+    transform: none;
+  }
+
+  .phone-center {
+    transform: none;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 26px 20px;
+  }
+}
+
+/* Extra Small Mobile (<= 479.98px, e.g., 320px - 390px) */
+@media (max-width: 479.98px) {
+  .brand-text {
+    font-size: 0.95rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .laptop-base {
+    margin: 0;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .kmt-phones-stage {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .phone-mockup {
+    width: 220px;
+    height: 350px;
+  }
+
+  .floating-whatsapp {
+    right: 14px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 74px;
+    width: 40px;
+    height: 40px;
+  }
+}
