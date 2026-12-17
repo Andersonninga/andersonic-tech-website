@@ -197,24 +197,36 @@ textarea:focus-visible {
   box-shadow: 0 10px 30px rgba(8, 22, 43, 0.25);
 }
 
-.brand-logo {
-  transition: transform 0.3s ease;
+.navbar-brand {
+  padding: 0;
+  margin-right: 16px;
+  flex-shrink: 0;
 }
 
-.navbar-brand:hover .brand-logo {
-  transform: scale(1.06);
+.brand-logo-full {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 191, 255, 0.18));
+  transition: transform 0.3s ease, height 0.3s ease;
 }
 
-.brand-text {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--white);
-  letter-spacing: -0.01em;
+.site-navbar.scrolled .brand-logo-full {
+  height: 38px;
 }
 
-.brand-accent {
-  color: var(--cyan-electric);
+.navbar-brand:hover .brand-logo-full {
+  transform: scale(1.03);
+}
+
+.footer-logo-full {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
 }
 
 .nav-center .nav-link {
