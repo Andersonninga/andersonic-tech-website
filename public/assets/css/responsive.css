@@ -5,6 +5,11 @@
 
 /* Large Tablets & Small Laptops (<= 1199.98px) */
 @media (max-width: 1199.98px) {
+  .brand-logo-full {
+    height: 40px;
+    max-width: 185px;
+  }
+
   .badge-mobile {
     right: 6px;
   }
@@ -21,6 +26,12 @@
 
 /* Tablets & Collapsed Navbar (<= 991.98px) */
 @media (max-width: 991.98px) {
+  .brand-logo-full,
+  .site-navbar.scrolled .brand-logo-full {
+    height: 38px;
+    max-width: 175px;
+  }
+
   .site-navbar .navbar-collapse {
     background: rgba(8, 22, 43, 0.98);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -92,6 +103,17 @@
 
 /* Mobile Devices (<= 767.98px) */
 @media (max-width: 767.98px) {
+  .brand-logo-full,
+  .site-navbar.scrolled .brand-logo-full {
+    height: 35px;
+    max-width: 165px;
+  }
+
+  .footer-logo-full {
+    height: 40px;
+    max-width: 190px;
+  }
+
   .hero-title {
     font-size: 2rem;
   }
@@ -165,8 +187,15 @@
 
 /* Extra Small Mobile (<= 479.98px, e.g., 320px - 390px) */
 @media (max-width: 479.98px) {
-  .brand-text {
-    font-size: 0.95rem;
+  .brand-logo-full,
+  .site-navbar.scrolled .brand-logo-full {
+    height: 30px;
+    max-width: 145px;
+  }
+
+  .footer-logo-full {
+    height: 36px;
+    max-width: 175px;
   }
 
   .hero-title {
